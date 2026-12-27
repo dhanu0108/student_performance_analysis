@@ -38,3 +38,13 @@ streamlit run app.py
 Dhanushree
 
 B.Tech Artificial Intelligence and Data Science
+## Project Screenshots
+
+### Main Dashboard
+![Main Dashboard ](Screenshot%202026-12-27%20133815.png)
+
+### Student & Subject Performance
+![Subject Performance](Screenshot%202026-12-27%20133900.png)
+
+### Average Marks Distribution & Heatmap
+![Heatmap](Screenshot%202026-12-27%20134104.png)
