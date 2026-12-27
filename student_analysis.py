@@ -1,0 +1,77 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+df=pd.read_csv('students.csv')
+print(df)
+df['Average']=df[['math','Python','Science']].mean(axis=1)
+print(df)
+topper=df.loc[df['Average'].idxmax()]
+print('Class Topper:')
+print(topper)
+weak_student=df[df['Average']<50]
+print("Students Needing Improvements")
+print(weak_student)
+passed_student=df[df['Average']>=50]
+print('Students who Passed')
+print(passed_student)
+passed_count=len(passed_student)
+total_student=len(df)
+pass_percentage=(passed_count/total_student)*100
+failed_count=total_student-passed_count
+print('\n=====CLASS PERFORMANCE SUMMARY=====')
+print("passed percentage:",round(pass_percentage,2),'%')
+print('total students:',total_student)
+print("passed students:",passed_count)
+print('failed students:',failed_count)
+subject_average=df[['math','Python','Science']].mean().reset_index()
+subject_average.columns=['subject','Average']
+print('\n======SUBJECT-WISE AVERAGE======')
+print(subject_average)
+highest_subject=subject_average.idxmax()
+lowest_subject =subject_average.idxmin()
+print('Highest performing subject :',highest_subject)
+print('Lowest performing subject:',lowest_subject)
+print('\n ======CHECKING MISSING VALUES======')
+print(df.isnull())
+print('\n =======MISSING VALUE COUNT=======')
+print(df.isnull().sum())
+df['Science']=df['Science'].fillna(df['Science'].mean())
+print(df)
+print('\n CHECKING DUPLICATES')
+print(df.duplicated())
+df=df.drop_duplicates()
+marks = df[['math', 'Python', 'Science']]
+
+invalid_students = df[
+    ((marks < 0) | (marks > 100)).any(axis=1)
+]
+
+print("Students with Invalid Marks:")
+print(invalid_students)
+sns.barplot(x='subject',y='Average',data=subject_average)
+plt.title('Subject wise performance')
+plt.xlabel('subject')
+plt.ylabel('Average marks')
+plt.ylim(0,100)
+plt.show()
+sns.histplot(data=df,x='math',bins=5)
+plt.title('Distribution of Maths Marks')
+plt.xlabel('Marks')
+plt.ylabel('Number of Student')
+plt.show()
+plt.figure(figsize=(8,5))
+correlation=df[['math','Python','Science']].corr()
+sns.heatmap(correlation,annot=True,cmap='coolwarm')
+plt.title('Subject Correlation heatmap')
+plt.show()
+plt.figure(figsize=(8,5))
+sns.boxplot(data=df[['math','Python','Science']])
+plt.title('subject wise markS distribution')
+plt.ylabel('Marks')
+plt.show()
+plt.figure(figsize=(8,5))
+sns.regplot(data=df,x='math',y='Python',color='red')
+plt.title('Math vs Python mark')
+plt.xlabel('Math mark')
+plt.ylabel('python mark')
+plt.show()
